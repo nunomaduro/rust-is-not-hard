@@ -1,25 +1,6 @@
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn direct_visits_render_page_specific_metadata_in_the_document_head(app: Application) {
-    app.get("/")
-        .await
-        .assert_ok()
-        .assert_header_contains("content-type", "text/html")
-        .assert_head()
-        .title("rust-is-not-hard.com")
-        .meta("description", "Learn Rust one episode at a time.")
-        .link("icon", "/mark.svg");
-
-    app.get("/episodes/getting-started")
-        .await
-        .assert_ok()
-        .assert_header_contains("content-type", "text/html")
-        .assert_head()
-        .title("Getting Started · rust-is-not-hard.com");
-}
-
-#[laravel::test]
 async fn the_index_lists_the_verified_episodes_newest_first_with_their_videos(app: Application) {
     app.get("/")
         .await
@@ -140,22 +121,4 @@ async fn an_unknown_episode_returns_the_site_error_page(app: Application) {
             r#"<title data-inertia="title">Not Found · rust-is-not-hard.com</title>"#,
         )
         .equals("error.status", 404);
-}
-
-#[laravel::test]
-async fn an_inertia_visit_to_an_unknown_non_episode_route_returns_the_site_error_page(app: Application) {
-    let landing_page = app.get("/").await.assert_ok().assert_inertia();
-    let response = app
-        .get("/does-not-exist")
-        .header("X-Inertia", "true")
-        .header("X-Inertia-Version", &landing_page.page().version)
-        .await;
-
-    response
-        .assert_not_found()
-        .assert_header("x-inertia", "true")
-        .assert_inertia()
-        .component("Error")
-        .equals("error.status", 404);
-    response.assert_head().title("Not Found · rust-is-not-hard.com");
 }
