@@ -4,19 +4,16 @@ import EditorialPage from '../../components/EditorialPage';
 import { formatEpisodeNumber, type EpisodeSummary } from '../../episodes';
 
 interface Props {
+    name: string;
     episodes: EpisodeSummary[];
 }
 
-export default function Index({ episodes }: Props) {
+export default function Index({ name, episodes }: Props) {
     return (
         <EditorialPage>
             <header>
                 <span className="editorial-marker" aria-hidden="true" />
-                <h1 className="editorial-masthead" aria-label="RustIsNotHard.com">
-                    RustIsNotHard
-                    <wbr />
-                    .com
-                </h1>
+                <h1 className="editorial-masthead">{name}</h1>
                 <p className="editorial-hook">Learn Rust one episode at a time.</p>
             </header>
 

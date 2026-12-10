@@ -7,6 +7,8 @@ async fn the_index_lists_the_verified_episodes_newest_first(app: Application) {
         .assert_ok()
         .assert_inertia()
         .component("Episodes/Index")
+        .equals("name", "rust-is-not-hard.com")
+        .equals("head.0", r#"<title data-inertia="title">rust-is-not-hard.com</title>"#)
         .equals(
             "episodes",
             json!([
@@ -62,6 +64,10 @@ async fn each_episode_has_its_own_verified_details_and_video(app: Application) {
             .assert_ok()
             .assert_inertia()
             .component("Episodes/Show")
+            .equals(
+                "head.0",
+                format!(r#"<title data-inertia="title">{title} · rust-is-not-hard.com</title>"#),
+            )
             .equals("episode.number", number)
             .equals("episode.slug", slug)
             .equals("episode.title", title)
@@ -107,5 +113,9 @@ async fn an_unknown_episode_returns_the_site_error_page(app: Application) {
         .assert_not_found()
         .assert_inertia()
         .component("Error")
+        .equals(
+            "head.0",
+            r#"<title data-inertia="title">Not Found · rust-is-not-hard.com</title>"#,
+        )
         .equals("error.status", 404);
 }

@@ -1,4 +1,4 @@
-# RustIsNotHard.com
+# rust-is-not-hard.com
 
 A Laravel Rust app with an episode index at `/`, episode pages at `/episodes/{slug}`,
 and a health check at `/up`.

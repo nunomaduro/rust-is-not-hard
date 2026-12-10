@@ -3,10 +3,12 @@ use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use crate::app::SITE_NAME;
+
 pub async fn index() -> Page {
     head::merge(
         Head::new()
-            .exact_title("RustIsNotHard.com")
+            .exact_title(SITE_NAME)
             .description("Learn Rust one episode at a time."),
     );
 
@@ -21,7 +23,7 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
         .find(|episode| episode.summary.slug == slug)
         .ok_or_else(|| laravel::abort(404))?;
 
-    head::merge(Head::new().exact_title(format!("{} · RustIsNotHard.com", episode.summary.title)));
+    head::merge(Head::new().title(episode.summary.title));
 
     let transcript = serde_json::from_str::<Vec<TranscriptParagraph>>(episode.transcript)?;
 
