@@ -1,7 +1,11 @@
 # RustIsNotHard.com
 
-A Laravel Rust starter with a placeholder at `/` and a health check at `/up`.
+A Laravel Rust app with an episode index at `/`, episode pages at `/episodes/{slug}`,
+and a health check at `/up`.
 It does not require a database, cache service, or queue worker.
+
+The static catalog in `src/http/handlers/episodes.rs` is listed newest first
+and uses the [Rust Is Not Hard YouTube playlist](https://www.youtube.com/playlist?list=PLD6_Ws4KvMXY).
 
 ## Run locally
 

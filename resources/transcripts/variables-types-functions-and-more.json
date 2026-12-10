@@ -1,0 +1,90 @@
+[
+    {
+        "seconds": 0,
+        "text": "Beautiful day to start learning Rust in 2026. And as a reminder, I'm going to teach you today about variables, numbers, boolean, structs, and much more. And you don't need to know everything, okay? You just need to know how to read pseudo code on Rust as AI will do pretty much all of the code for you, okay? Now, this is the second video on this playlist about Rust is an art. I have literally created already the video number one which I teach you how can you actually install Rust locally, what is a package manager on Rust, blah blah blah blah blah blah. But if you want to start actually know how to read Rust, this is the video, okay? I'm going to teach you about variables, numbers, boolean, strings, arrays, and much much more."
+    },
+    {
+        "seconds": 37,
+        "text": "Let's dive in. Now, starting with the most simple example ever, how you declare a variable on Rust? Well, you just use the let keyword and that's it. You have declared your very first variable on Rust. Now, something to keep in mind is that variables are immutable by default. You cannot change them once you create them, okay? If you want to make something mutable, you have to use the mute keyword, okay? Let's take this example right here. Let's remove the mute keyword and try to actually mutate the original variable, call it age. If I compile this, you will see that Rust will fail because this is literally an immutable variable. What we can do is just use this immutable keyword and by doing this, then this example will"
+    },
+    {
+        "seconds": 74,
+        "text": "actually work. This is how you actually create variables on Rust. Easy peasy, lemon squeezy. Let's go. Now, you probably also want to do some constants sometimes. So, if you want to do a constant, you can actually use this const keyword, okay? But if you use a constant, you actually need to specify its type. I don't know why, but you just have to. Now, just like in PHP and TypeScript, each variable can be from a specific type. They can be numbers, boolean, strings, arrays, and much much more. Now, starting with numbers, we have obviously various different numbers on Rust, but I want you to keep in mind that the likelihood that AI will just tell you the correct number upfront is super high, of course, okay? Now, if we go all the way down, we can understand a"
+    },
+    {
+        "seconds": 112,
+        "text": "little bit what those types actually mean. Let's start with this prefix right here. We have the I and the U. The difference is that the I means signed integer, that the value can actually be negative. By you, this means that the value cannot be negative. Means unsigned integer, which means that the value cannot be negative. Then we have this value right here, and this value means how big the number can actually be, okay? Obviously, a bit means between minus 128 and positive 127. And you can go further if you want to, but again, AI will very likely to suggest you the correct approach for your given variable, but of course, you just have to know that it can go big. It can"
+    },
+    {
+        "seconds": 150,
+        "text": "literally go big. Now, keep in mind that these data types right here, it cannot be decimal, okay? If you want to use decimals, you need to use this F prefix right here. Booleans, of course, and I won't literally explain you booleans, you know this one. Then we have strings, of course, and honestly, this is probably one of the biggest struggles I had at the beginning when I was first introduced to Rust. Why we have two types to specify strings in Rust? It has to be with ownership, okay? And I will explain that on its own video. For now, just keep in mind that it's two kind of types you are going to see in your code."
+    },
+    {
+        "seconds": 181,
+        "text": "This is one of them, and this is one of them as well. And then you have also arrays, and within the category of arrays, there is literally two types of arrays, I guess, and those are the regular arrays which are specified like this. You also have vectors. Now, what is the difference between an array and a vector? Well, the vector can change over time. The arrays need to be static, literally right there on the code. So if you have a list of fixed elements that you are visualizing in your code, then it can be an array. It's a little bit more performant, etc. Now, if you have a list that can actually be mutated over time, or it may actually grow over time, then you would use vector. I would say"
+    },
+    {
+        "seconds": 219,
+        "text": "that 60% of the times you are relying on vectors in your code. When in doubt, you also rely on vectors, but if you are literally trusting a list that is static, you would use an array. One thing is cool about Rust is that if you are using an array and if you are trying to grow that array, it will literally fail, okay? The type checker will literally make sure you are doing the right thing. If you're still watching this video, you are a rock star, okay?"
+    },
+    {
+        "seconds": 241,
+        "text": "You are a developer of the future. And if you're enjoying it, don't forget go all the way down, click on the like button, and also let me know in the comments below what do you think about me? What do you think about me teaching you Rust? Do you like it or not? Now both vectors and arrays, they cannot have keys like you typically would have in PHP. I know. So for that you need to use associative arrays, which is hash maps. Now you will see a lot during Rust code. We are referencing this STD. STD means standard library. We are literally using features that come with [clears throat] a language. They are typically behind this STD meaning standard library piece of module. So in this example, I'm importing the hash map which will be used for doing associative"
+    },
+    {
+        "seconds": 280,
+        "text": "arrays from the collections library of the standard library. Now we are going to use a lot of stuff from this. By the way, it's just features that come with the language, which is what makes Rust really powerful. Now when declaring a hash map, you literally need to specify which type of hash map are we dealing with. So here for example, I'm going to say I want to create an hash map which is called it scores is mutable like we have learned. We are going to insert stuff into it. We are going to mutate original value. The key is a string and the value is an integer of 32 bits."
+    },
+    {
+        "seconds": 311,
+        "text": "Again, you don't literally type this character by character. AI will very likely to do it for you. You just have to keep this in mind while you are doing code review. Now then we are creating an hash map for this given variable. We are inserting stuff into the hash map and mutating the original value as we are allow it to do it. All right? There is also the concept of tuples, which I don't use a lot. However, AI may actually use it. Therefore, you need to understand it. So here we have a divide function which will return two types and we are literally putting those two types on this two variables. Tuple is its own type, but you can actually destruct them into its own two variables. So if you were to have a function that returns two"
+    },
+    {
+        "seconds": 348,
+        "text": "values, you can literally have this little parenthesis thing which you just specify the two variables or the two given values. And then the consumer of your function will literally fetch them like this saying let user which will have a string plus this number right here. You can obviously go straight into this, which is probably what I would do, but you can equally specify a single variable for your tuple. And if you do that, then you would use this dot zero or dot one to reference, of course, the string and the number. By the way, we are going to see a lot of little features today, so let me know in the comments below which one of the features we talked about is your favorite. Now, diving into functions, this is how you literally specify a function in Rust."
+    },
+    {
+        "seconds": 386,
+        "text": "Use the FN keyword and then the function name. We also have arguments, okay, and the type of those arguments. And finally, this is how you specify the return type. Now, something a little bit confusing for people, which is syntactic sugar, is that in Rust, this is how you return a value from a function. However, if you are literally on the last line of the function, you can use this syntactic sugar to say what I'm going to return from this function is this, okay? So if you remove this little common point in the return, you are saying that this is what you want to return, okay? It's the same stuff, basically. So again, going all the way down, here I'm supposed to"
+    },
+    {
+        "seconds": 423,
+        "text": "return a string. Therefore, I'm going to just type format and the given string, and I could do this if I wanted to, but I'm going to keep it simple and do syntactic sugar and remove this return. Same stuff. And to call functions, just use the function name and that's it. Now, in terms of control flows, I think you are going to get familiar with this very, very easily. We have if-else conditions, of course. We also have match statements, okay, which combine very well with pattern matching. We are going to have its own video about that, but match statements are really powerful within Rust. Of course, match statements are going to work pretty much like you are used to on PHP, TypeScript, etc., but just keep that in mind. Now, we also have loops, which are very similar to the typical do-while you would find in"
+    },
+    {
+        "seconds": 461,
+        "text": "PHP. Now, something you need to keep in mind about loops is that you can actually fetch a value from loops, and that value is the break value. So you want to break out of a loop at any time, of course, but if you specify a value on the break, that value will be inserted into this variable right here. This is very useful. Now, we also have structs, okay, and I want you to think about structs on Rust as regular classes on JavaScript and PHP as something that can hold properties, but also can hold methods, okay? Now, the way you specify properties is on the struct definition."
+    },
+    {
+        "seconds": 494,
+        "text": "So, I'm going to type struct article with the title string and the views and unsigned integer of 64 bits. And this is how you specify properties on structs, but you can also specify methods on structs and you can call those methods. And the way you do that is calling this keyword and then you just say, I want my struct article to have the following method, okay? This is how you specify methods on structs. Now, you're probably very familiar with the concept of static versus non-static in various languages."
+    },
+    {
+        "seconds": 522,
+        "text": "Now, on Rust, we also have that. So here, for example, I'm calling draft statically on the struct itself and all the way down I'm calling add view non-statically on the variable that holds the article. Now, what is the difference between this two? I'm going to go all the way top and if I go into the is popular, I see this little thing called itself. If you have self, that means that the method is non-static. If you don't have self, which is the case right here, that means that this method is static. I'm going to be honest, I find this via a keyword a little bit more easy to understand. If I were to have something like static, I think would be more clear. That's not what we"
+    },
+    {
+        "seconds": 559,
+        "text": "have on Rust. Therefore, you need to specify this little self if you want that method to be non-static. By the way, this video is only possible thanks to my sponsors. They are on the description below. And of course, by having access to this self thing, you can literally have access to the struct itself just like this. Now, keep in mind, the way we have declared properties, they are immutable by default, read-only or whatever. You cannot change them. However, I can of course do this mute thing if I want to mutate that property, which is not the case on this example. Now, mentioning the obvious, here we are using the self type which refers to article on this particular case. It's just more simple in my opinion and clear. Already"
+    },
+    {
+        "seconds": 597,
+        "text": "mentioned, but I think it's important to just literally highlight that. A lot of people when they start with Rust, they think they need to literally specify all the time the type of variables. Don't do that, all right? Rust have something called it type inference, which is really powerful. It's also powerful on TypeScript, for example, which is every single time you are saying something like let count equals to 10 will infer the necessary type already upfront for you. So you don't need to come here and say, well, this count is literally an integer 32. You don't need to do this."
+    },
+    {
+        "seconds": 627,
+        "text": "Rust does that by default. Now, if your AI actually specifies the given type, it's probably a good reason. It's because it probably does not understand fully what's coming out of this unwrap or maybe because it wants to give a bigger data type for holding more values in the future. I want to end this lesson talking about macros, which is something that on the early days of Rust I didn't really understood. I don't think that is equivalent of this on other languages."
+    },
+    {
+        "seconds": 652,
+        "text": "Anyways, format is actually a good example. So here, for example, we have a static string and we want to add dynamic values into this string, okay? So we could obviously do this by hand and by doing this by hand, this would actually be the amount of code we would have to write. So what the Rust gods have done is that instead of having the users doing this, they are going to literally call this macro, which expands for this behind the scenes, okay? This is what a macro is about. It's about simplifying a piece of code and it's a little bit more complicated than it seems. Another very good example is vectors. So instead of doing a new vector and then pushing stuff into it, you are going to"
+    },
+    {
+        "seconds": 689,
+        "text": "literally call the vector macro, which expands again behind the scenes to something like this. And that's it for this video. I hope you guys really enjoyed this video and if you did, don't forget go all the way down and click on the like button, leave a comment. You know how to support my work. The next video will be very likely about the result type on Rust, which is one of my favorite things. When you come from, for example, the PHP world, you are going to just be mind-blown by this feature of Rust, call it the result type. There is no such thing as just throw exceptions and just trust the world. You literally just use the result type all the time, which is really, really powerful. Don't forget this video is a part of this Rust isn't hard series I'm doing on my"
+    },
+    {
+        "seconds": 727,
+        "text": "YouTube channel. So make sure you subscribe my channel if you want to see the video that is coming out tomorrow about the result type. And love you all. Catch you guys next time. Peace out."
+    }
+]

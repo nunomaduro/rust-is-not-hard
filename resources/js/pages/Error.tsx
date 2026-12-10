@@ -1,3 +1,6 @@
+import EditorialBackLink from '../components/EditorialBackLink';
+import EditorialPage from '../components/EditorialPage';
+
 interface Props {
     error: {
         status: number;
@@ -6,16 +9,20 @@ interface Props {
 }
 
 export default function Error({ error }: Props) {
+    const notFound = error.status === 404;
+
     return (
-        <>
-            <div className="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18]">
-                <main className="flex items-center gap-4 text-[#706f6c]">
-                    <span className="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18]">
-                        {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
+        <EditorialPage inner>
+            <EditorialBackLink />
+
+            <div className="editorial-article">
+                <p className="editorial-eyebrow">
+                    <span className="editorial-marker" aria-hidden="true" />
+                    Error {error.status}
+                </p>
+                <h1 className="editorial-title">{notFound ? 'Page not found' : error.message}</h1>
+                {notFound && <p className="editorial-note">This address doesn’t match an episode or page.</p>}
             </div>
-        </>
+        </EditorialPage>
     );
 }

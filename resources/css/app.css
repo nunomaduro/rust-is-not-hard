@@ -5,3 +5,277 @@
 @source not '../../src';
 @source not '../../storage';
 @source not '../../target';
+
+:root {
+    --paper: #f7f2e8;
+    --ink: #211d18;
+    --muted-ink: #5d5145;
+    --rust: #a6472c;
+    --rule: #c8bcad;
+    --serif: Georgia, 'Times New Roman', serif;
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.editorial {
+    --gutter: clamp(1rem, 5vw, 4rem);
+    inline-size: min(73.75rem, calc(100% - var(--gutter) - var(--gutter)));
+    margin-inline: auto;
+    padding-block: clamp(3.25rem, 9.1vw, 8.5rem) clamp(3.5rem, 10vw, 9rem);
+}
+
+.editorial:focus {
+    outline: none;
+}
+
+.editorial a:focus,
+.episode-player:focus-visible,
+.episode-transcript summary:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 4px;
+}
+
+.editorial-marker {
+    display: block;
+    inline-size: clamp(1.5rem, 3.2vw, 2.875rem);
+    aspect-ratio: 1;
+    background: var(--rust);
+}
+
+.editorial-masthead,
+.editorial-title,
+.episode-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.editorial-masthead {
+    margin-block-start: 0.08em;
+    font-size: clamp(2.125rem, 9.25vw, 8.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.064em;
+}
+
+.editorial-hook {
+    margin-block-start: clamp(0.875rem, 1.6vw, 1.5rem);
+    font-size: clamp(1.0625rem, 2.25vw, 2rem);
+    line-height: 1.35;
+}
+
+.editorial-index {
+    margin-block-start: clamp(2.25rem, 5.5vw, 5rem);
+}
+
+.editorial-index h2 {
+    margin-block-end: clamp(0.75rem, 1.5vw, 1.375rem);
+    font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.episode-list {
+    list-style: none;
+    border-block-start: 1px solid var(--rule);
+}
+
+.episode-list li {
+    border-block-end: 1px solid var(--rule);
+}
+
+.episode-row {
+    display: grid;
+    grid-template-columns: clamp(1.5rem, 6.5vw, 5.5rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.75rem);
+    min-block-size: clamp(4.5rem, 8.3vw, 7.75rem);
+    padding-block: clamp(0.875rem, 1.8vw, 1.75rem);
+}
+
+.episode-number,
+.editorial-eyebrow {
+    color: var(--rust);
+    font-size: clamp(0.9375rem, 1.5vw, 1.375rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.episode-title {
+    font-size: clamp(1.5rem, 3.65vw, 3.0625rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.editorial-arrow {
+    inline-size: clamp(1.125rem, 2.6vw, 2.25rem);
+    flex: none;
+    color: var(--rust);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+}
+
+.episode-row:hover .episode-title,
+.editorial-back:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.editorial-inner {
+    padding-block-start: clamp(2rem, 6.75vw, 6rem);
+}
+
+.editorial-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.875rem;
+    font-weight: 600;
+}
+
+.editorial-back .editorial-arrow {
+    inline-size: 1.375rem;
+}
+
+.editorial-article {
+    margin-block-start: clamp(1rem, 3.3vw, 3rem);
+    padding-block-start: clamp(2rem, 4vw, 3.75rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.editorial-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: clamp(0.75rem, 1.8vw, 1.5rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.editorial-eyebrow .editorial-marker {
+    inline-size: 0.85em;
+    flex: none;
+}
+
+.editorial-title {
+    max-inline-size: 19ch;
+    font-size: clamp(2.25rem, 6.9vw, 6.25rem);
+    line-height: 0.99;
+    letter-spacing: -0.058em;
+}
+
+.episode-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.75rem, 5vw, 4.5rem);
+    margin-block-start: clamp(1.5rem, 3.2vw, 3rem);
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.episode-metadata dt {
+    margin-block-end: 0.25rem;
+    color: var(--muted-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.editorial-media {
+    margin-block-start: clamp(1.5rem, 3.4vw, 3rem);
+    padding-block-start: clamp(0.75rem, 1.5vw, 1.25rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.episode-player {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 64rem;
+    aspect-ratio: 16 / 9;
+    /* YouTube needs a 200px-tall viewport for its controls at narrow widths. */
+    min-block-size: 200px;
+    border: 0;
+}
+
+.episode-section {
+    max-inline-size: 64rem;
+    margin-block-start: clamp(2rem, 4vw, 3.5rem);
+    padding-block-start: clamp(1rem, 2vw, 1.75rem);
+    border-block-start: 1px solid var(--rule);
+}
+
+.episode-section h2,
+.episode-transcript summary {
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    font-weight: 500;
+}
+
+.episode-section p {
+    max-inline-size: 65ch;
+    margin-block-start: 0.5rem;
+    color: var(--muted-ink);
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+}
+
+.chapter-list {
+    list-style: none;
+    margin-block-start: 1rem;
+    border-block-start: 1px solid var(--rule);
+}
+
+.chapter-list li {
+    border-block-end: 1px solid var(--rule);
+}
+
+.chapter-list a {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.875rem;
+    padding-block: 0.5rem;
+}
+
+.chapter-list a:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.chapter-time {
+    color: var(--rust);
+    font-variant-numeric: tabular-nums;
+}
+
+.episode-transcript summary {
+    min-block-size: 2.875rem;
+    cursor: pointer;
+}
+
+.transcript-paragraphs {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 1rem;
+}
+
+.transcript-paragraphs p {
+    margin-block-start: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.transcript-paragraphs time {
+    display: block;
+    margin-block-end: 0.2rem;
+    font-weight: 600;
+}
+
+.editorial-note {
+    margin-block-start: 1.25rem;
+    color: var(--muted-ink);
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+}

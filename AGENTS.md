@@ -1,7 +1,7 @@
 # Laravel for Rust Application
 
 This is a full-stack Laravel for Rust application with an Inertia + React + TypeScript + Tailwind frontend.
-The current starter serves a placeholder and a health check without a database or queue worker.
+The episode catalog and health check run without a database or queue worker.
 
 ## Project Layout
 

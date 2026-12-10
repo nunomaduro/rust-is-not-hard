@@ -1,0 +1,54 @@
+[
+    {
+        "seconds": 0,
+        "text": "Okay, we're finally starting with the cool stuff on Rust. On this video, I'm going to show you one of my favorite features about Rust, which is options and result types. Now, this is not something that exists actually on TypeScript or PHP, so this will probably be new for you. There is actually libraries that try to replicate this behavior on PHP, TypeScript, Python, but this is an entirely new concept on Rust that I love. Options, result types, we are going to dive into all of this."
+    },
+    {
+        "seconds": 24,
+        "text": "Let's go. Now, very important, on my YouTube channel there is already two videos about Rust. On the very first one, we talk about how can you install Rust in your machine, what is the package manager of Rust, and much more. On the second video, we talk about variables, arguments, functions, return types, data types, pretty much everything you need to know as basics before diving into future videos that we are going to do on this channel. On today's video, we are going to talk about something totally new, which is the option type in the result type, which is probably one of my favorite things on Rust. Now, starting with the option type, which is probably one of my favorites, well, how would you solve this problem right here using PHP or TypeScript? Well, you probably would use"
+    },
+    {
+        "seconds": 61,
+        "text": "something which is the null type, right? So you are trying to find the given user with the given ID. If it does not exist, you are going to return null, or you are going to throw an exception. So there is no actual build-in type on those languages to specify something that is optional. And this is exactly what this option type is about. Well, you would return always some if you have something to return, or none if you have nothing to return. Now, what this allows me to do is that when I invoke the find user and I say I want to find the user with the ID one, if I have some user with that name, then I'm going to send a"
+    },
+    {
+        "seconds": 98,
+        "text": "welcome email. If I don't have any user with that name, then I'm going to print no user. I find this pattern so cool, just being able to return an optional type and then use that and combine that with a match statement to literally specify behavior. This is lovely. I think you understood that already, but I love Rust. If you love Rust too, let me know that on the comments below, and not, why not? Now, there is multiple synthetic sugar you can combine with the optional type. So here, for example, we are going to call this piece of code if in only if the name is some. So we are literally using synthetic sugar. By the way, you are going to get familiar over time with all the synthetic sugar. Just"
+    },
+    {
+        "seconds": 136,
+        "text": "keep in mind that you can combine this with the match statement, but also with if conditions. Going all the way down, something you can do as well is the following. I'm going to find the user number three, for example, and if the user number three exists, then I'm going to unwrap that value into name. If it doesn't exist, then I'm going to call this default value, okay? Again, this is the unwrap or there is a lot of little methods that you are going to find like map, unwrap, unwrap or. All of them allow you to work with the optional type to specify the behavior you want."
+    },
+    {
+        "seconds": 167,
+        "text": "Sometimes you don't want to work with default values. You don't want to specify well unwrap or, okay? Because there is no or. That will never happen. On that situation, what you have to do is say I want to find the user number one, and then I want to unwrap the value into name because it's expected that it always exists. On this case, the name right here won't be an optional value. It won't have some or none. We'll always have the given string right here. Now, I would advise you to not use the expect, okay? Always, you know, be safe and assume that we may actually have none being returned from find user. That way you are being a little bit more safe, assuming that things may actually go out of the expected and your code is ready"
+    },
+    {
+        "seconds": 206,
+        "text": "for the future. If you use expect, you literally say to Rust you are allowed to crash at runtime if the given return type is not some value. Now, let's dive into the result return type. They are actually very similar. The difference between the result in the option is that the result allows you to specify why the value was none. So let's just dive into a little bit into this to understand why would you use the result instead of the optional? Well, the optional you would use when you don't need to specify the reason why you are returning none. So we are trying to find the user with the given ID, and if exists is a string, if it doesn't exist, is none. So you don't"
+    },
+    {
+        "seconds": 243,
+        "text": "specify why the user was not found, because there is no sense for it. However, when using the result, then you can specify why the given computation didn't result on the correct value. Let's take a look into this one, for example. So we have withdraw, we have a balance and an amount that we are trying to withdraw. Now, going all the way down, if the amount that we are trying to withdraw is bigger than the balance, then you want to explain to the user that you cannot do that because of this given reason. Every single time you want to specify the reason why the operation is not valid, then you would use the result. By the way, if you enjoyed the way I explained things, it would mean the world to me if you could go all the way down and click like on this video."
+    },
+    {
+        "seconds": 281,
+        "text": "But also let me know in the comments below why do you like the way I explained things. Now, looking a little bit more into the results, you are specifying on the generic type what are you returning if things goes as expected, if things work. No different from the optional, by the way. The first generic type is as well what are you returning if things goes as expected. But again, on the result type, you are allowed to specify a second generic type specifying what are you returning if things do not go as expected. So at any moment I can return this error with a given type that I'm specifying a second generic type on the result type. By the way, this video is only possible thanks"
+    },
+    {
+        "seconds": 319,
+        "text": "to all our sponsors. They are on the description below. And if things goes as expected, you just return okay. Now let's go again into the differences. On the option, you return some or none. On the result type, you return okay or error. And if return an error, you are allowed to specify as well the reason of the error. Now, in terms of consuming the result type, this is not actually different from the optional. So basically you can also do I'm going to perform this operation. If I get an okay, then I'm going to print the balance. If I have an error, then I'm going to print what the error was. I can of course also use this within an if statement. I'm going to try to withdraw something. If I get an okay answer, then I'm going to print that balance. No"
+    },
+    {
+        "seconds": 357,
+        "text": "different from the optional type where I'm going to try to find the user. If I get some user, then I'm going to print that name or send a welcoming email. Just like the optional type, we also have a bunch of little methods on the result type, so I can call is okay or is error to get a boolean out of it. I can also unwrap or. So here, for example, I'm going to e draw and unwrap the balance into it or I'm going to provide the default value, which is zero, okay?"
+    },
+    {
+        "seconds": 381,
+        "text": "Unwrap or equally available. Here we have mapping, of course, and much more. So just keep in mind there's a bunch of little methods that exist on both optional and result type. And yeah, there's a full API into it. By the way, you are going to use a lot of option and result types. I'm going to just tell you that upfront. That's why Rust is so reliable and safe is by predicting every possible outcome and it will force you to predict all those outcomes, okay? You cannot compile if you don't literally protect yourself against all the possible outcomes. That's why Rust is so cool. As a reminder, we have Rust videos on the channel pretty much every week."
+    },
+    {
+        "seconds": 416,
+        "text": "Make sure you subscribe my channel if you are in love with this language as much as I am. I love Rust and I hope you do too. But yeah, that's it for this video. I catch you guys around and love you all. See you guys next time. Peace out."
+    }
+]

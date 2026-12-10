@@ -1,0 +1,54 @@
+[
+    {
+        "seconds": 0,
+        "text": "What's up everyone? It's Nuno here and on this video I'm going to potentially start something on this channel which is Rust for JavaScript, Python and PHP developers. It really depends on your feedback on the comments below. That being said, let's get started. And I'm going to just tell you something already. All programming languages are the same. So, if you are questioning yourself if you should run Rust, Python or PHP even, it doesn't really matter."
+    },
+    {
+        "seconds": 20,
+        "text": "All of them are functions, variables, package managers. They are kind of the same stuff. Now, during this video and the next ones, we are going to use the terminal and I want you to actually take some time right now locally to set up a nice terminal. In my case, I'm using Ghostly. I think Ghostly is fantastic and I want you to take some time as well to set up a nice terminal with a nice UI, with a nice font, with a nice shell."
+    },
+    {
+        "seconds": 41,
+        "text": "Take your time to actually make the look and feel of your desktop really, really nice. The next step is actually installing Rust in your laptop and to do that, you just have to go to rust-lang.org, click on install. This will give you a nice bash command that you have to copy and execute in your terminal. This will give you a few questions and the first one is that if you want to proceed with a default installation, let's just say yes. And once you do that and you follow the instructions below, you should be able to come to your desktop and type something like cargo-version or rustc-version as well. Now, my friends, let's take a little bit to talk about cargo and talk about rustc. First of all, what is"
+    },
+    {
+        "seconds": 79,
+        "text": "cargo? Cargo is the equivalent of npm in JavaScript, the equivalent of composer on the PHP world. It's a package manager of Rust. And I want to clarify this, cargo is the CLI tool only and it pulls packages or libraries from crates.io. Think of this as composer being the CLI tool of PHP pulling packages from packages or npm or pnpm being the CLI tool pulling packages from npmjs.com."
+    },
+    {
+        "seconds": 107,
+        "text": "So, think of that that way. And you already know this, if you are coming from another programming language, you already know exactly what cargo will be about. With cargo, you can add a new dependency, you can remove an existing dependency, you can update your cargo.lock file. We have all of that in JavaScript and PHP as well, and this is exactly what cargo is for. And yeah, if you haven't learned any other programming language before, think of cargo as something that will pull other people's code to your own project. And yeah, we literally have this concept of open source, meaning that other people on the other side of the planet can actually develop a full project, and you can add that project to your own project and just reuse all those features for"
+    },
+    {
+        "seconds": 146,
+        "text": "free. Very difficult thing to understand. Now, once you type that install command, it will install the Rust binary, but will also install something called the Rust C. Now, what is Rust C? Let's just talk about this. Well, when you use other programming languages just like PHP, you have this thing called the PHP interpreter, which you can just do something like PHP hello world.php, and PHP will interpret this code and actually produce an output."
+    },
+    {
+        "seconds": 169,
+        "text": "This stuff is just expected. Same goes with JavaScript. If I have this JavaScript file, I can use something like Node, which is the back-end interpreter for JavaScript, and I can just type node hello world.js, and this will produce the output from the JavaScript code. JavaScript is a little bit different because you have back-end code, which is interpreted with Node, but you also have something else, which is the browser itself, which is also equally able to interpret JavaScript code. This is interpreted languages, but to explain the equivalent on Rust, we have something called the Rust C compiler. Now, Rust is a little bit different because Rust is not a interpreted language like PHP or JavaScript. Instead, is a compiled language, meaning that I actually need"
+    },
+    {
+        "seconds": 207,
+        "text": "to compile the code to a single binary, so then I can execute it. This is very similar to mental models like Go or C or C++. Now, just a quick mega pause to say thanks to all my sponsors, they are beautiful. So, to produce the same output, we need to first compile our hello world with the Rust C compiler, that will literally compile this code right here into something which looks like a binary, and then we go to the console, we execute that binary to see exactly the same output. Again, this is very similar to Go, C++, C, and other compiled languages. Now, I'm going to be honest with you, I'm actually a PHP and JavaScript developer, and I would love these two languages to be compiled as"
+    },
+    {
+        "seconds": 245,
+        "text": "well. And the reason is simple, every single time we receive a request in your web application, if we go down the interpreted path with PHP or JavaScript, first of all, we need to ship PHP in Node.js, which is a runtime of JavaScript to the actual server itself. And that by itself is already a lot of problems to begin with. And then, on every single request, we need to actually read every single file over and over again on every single request. So, by itself is already a mental model which is a little bit slower than a compiled language. Not even talking about static analysis. Due to the fact that PHP is an interpreted language, also Python and JavaScript, static"
+    },
+    {
+        "seconds": 283,
+        "text": "analysis are typically something that comes from the community. It's actually something separate from the language itself, meaning that on Python we have mypy, on JavaScript we have TypeScript, on PHP we have PHP Stan. All of that stuff is done aside from the language, which could potentially lead to some conflicts in terms of decisions and anything else. Now, we are about to dive into the more interesting part of the video, but before we do that, don't forget, please, if you want to see more Rust on this channel, make sure to click on the like button, you subscribe my channel, and you activate the notification bells, and then you go all the way down, and you type I want more Rust. This is literally the way that you have to tell me if you want to see more Rust videos on this channel. Please, for"
+    },
+    {
+        "seconds": 321,
+        "text": "the God's sake. Now, just look how smooth the compiled path actually is. Again, used by Go, Rust, C, C++, you receive the request, instantly gets proxy to this single binary file. One single file will receive the request and produce the necessary output. And on top of that, static analysis are part of the language itself. So, every single time you see a new version of Rust or a new version of Go, static analysis are ready from day one as well because they come with the language itself. Now, I'm going to be honest with you, a lot of the stuff you are going to see on Rust code itself is something that you are going to find as well on other programming languages. Talking, for example, about"
+    },
+    {
+        "seconds": 359,
+        "text": "the match statement, about generics, about asynchronous programming, about functions, about variables. A lot of this stuff you already have seen on other programming languages. So, what I'm going to teach you is how to write idiomatic Rust code. How can you actually apply code on Rust that feels normal for Rust developers. Regardless if you are new to the programming world or if you are experienced JavaScript or PHP developer, I think there is a lot you can learn if I were to continue to develop videos about Rust. So, let me know what you think on the comments below if you want to see more of Rust on this channel. And that's it for this video. My name is Nuno Maduro. I am staff engineer at Laravel. I literally just published a video on how my setup"
+    },
+    {
+        "seconds": 398,
+        "text": "looks like in 2026. Check it out if you haven't already. Love you all and catch you guys next time. Peace out."
+    }
+]
