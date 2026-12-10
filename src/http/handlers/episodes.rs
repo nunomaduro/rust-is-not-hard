@@ -31,10 +31,12 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct EpisodeSummary {
     number: u8,
     slug: &'static str,
     title: &'static str,
+    youtube_video_id: &'static str,
 }
 
 #[derive(Serialize)]
@@ -44,7 +46,6 @@ struct Episode {
     summary: EpisodeSummary,
     published_on: &'static str,
     duration_seconds: u16,
-    youtube_video_id: &'static str,
     overview: &'static str,
     chapters: &'static [Chapter],
     #[serde(skip)]
@@ -69,10 +70,10 @@ const EPISODES: [Episode; 3] = [
             number: 3,
             slug: "option-vs-result",
             title: "Option vs Result (No Null, No Exceptions)",
+            youtube_video_id: "thh2gdJhJc8",
         },
         published_on: "2026-12-09",
         duration_seconds: 448,
-        youtube_video_id: "thh2gdJhJc8",
         overview: "This episode compares Option for values that may be absent and Result for recoverable errors.",
         chapters: &[
             chapter(0, "Intro"),
@@ -87,10 +88,10 @@ const EPISODES: [Episode; 3] = [
             number: 2,
             slug: "variables-types-functions-and-more",
             title: "Variables, Types, Functions, and More",
+            youtube_video_id: "veEooZqB_7Y",
         },
         published_on: "2026-12-07",
         duration_seconds: 756,
-        youtube_video_id: "veEooZqB_7Y",
         overview: "This episode covers variables, constants, and common types before moving on to functions, control flow, structs, type inference, and macros.",
         chapters: &[
             chapter(0, "Intro"),
@@ -117,10 +118,10 @@ const EPISODES: [Episode; 3] = [
             number: 1,
             slug: "getting-started",
             title: "Getting Started",
+            youtube_video_id: "gPAF3wOzv_Y",
         },
         published_on: "2026-07-13",
         duration_seconds: 407,
-        youtube_video_id: "gPAF3wOzv_Y",
         overview: "The opening episode of Rust Isn’t Hard, a course for people getting started with Rust.",
         chapters: &[],
         transcript: include_str!("../../../resources/transcripts/getting-started.json"),

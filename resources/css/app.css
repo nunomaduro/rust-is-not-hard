@@ -88,7 +88,7 @@ body {
 
 .episode-row {
     display: grid;
-    grid-template-columns: clamp(1.375rem, 4.7vw, 4rem) minmax(0, 1fr) auto;
+    grid-template-columns: clamp(1.375rem, 4.7vw, 4rem) clamp(5.5rem, 22vw, 12rem) minmax(0, 1fr) auto;
     align-items: center;
     gap: clamp(0.5rem, 1.4vw, 1.25rem);
     min-block-size: clamp(3.5rem, 6vw, 5.625rem);
@@ -101,6 +101,16 @@ body {
     font-size: clamp(0.875rem, 1.25vw, 1.125rem);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+}
+
+.episode-thumbnail {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    /* hqdefault thumbnails are 4:3 with letterboxing that this crops away. */
+    object-fit: cover;
+    background: var(--rule);
 }
 
 .episode-title {

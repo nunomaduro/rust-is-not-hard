@@ -6,7 +6,6 @@ interface Props {
     episode: EpisodeSummary & {
         publishedOn: string;
         durationSeconds: number;
-        youtubeVideoId: string;
         overview: string;
         chapters: { seconds: number; title: string }[];
     };
