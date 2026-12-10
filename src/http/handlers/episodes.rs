@@ -131,3 +131,54 @@ const EPISODES: [Episode; 3] = [
 const fn chapter(seconds: u16, title: &'static str) -> Chapter {
     Chapter { seconds, title }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{EPISODES, TranscriptParagraph};
+
+    #[test]
+    fn embedded_transcripts_have_readable_cues_in_video_order() {
+        for episode in &EPISODES {
+            let slug = episode.summary.slug;
+            let transcript = serde_json::from_str::<Vec<TranscriptParagraph>>(episode.transcript)
+                .unwrap_or_else(|error| panic!("{slug}: invalid transcript JSON: {error}"));
+
+            assert!(!transcript.is_empty(), "{slug}: transcript has no cues");
+
+            let mut previous_seconds = None;
+            for paragraph in transcript {
+                let seconds = paragraph.seconds;
+                assert!(!paragraph.text.trim().is_empty(), "{slug}: empty cue at {seconds}s");
+                assert!(
+                    seconds < episode.duration_seconds,
+                    "{slug}: cue at {seconds}s is outside the video"
+                );
+                assert!(
+                    previous_seconds.is_none_or(|previous| previous < seconds),
+                    "{slug}: cue at {seconds}s must come after {previous_seconds:?}"
+                );
+                previous_seconds = Some(seconds);
+            }
+        }
+    }
+
+    #[test]
+    fn transcript_cues_require_text_and_nonnegative_whole_seconds() {
+        for (reason, transcript) in [
+            ("missing text", r#"[{"seconds":51}]"#),
+            (
+                "negative timestamp",
+                r#"[{"seconds":-1,"text":"Let's start with Option."}]"#,
+            ),
+            (
+                "fractional timestamp",
+                r#"[{"seconds":51.5,"text":"Let's start with Option."}]"#,
+            ),
+        ] {
+            assert!(
+                serde_json::from_str::<Vec<TranscriptParagraph>>(transcript).is_err(),
+                "accepted a transcript cue with {reason}"
+            );
+        }
+    }
+}
