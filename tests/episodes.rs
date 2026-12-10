@@ -1,7 +1,7 @@
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn the_index_lists_the_verified_episodes_newest_first(app: Application) {
+async fn the_index_lists_the_verified_episodes_newest_first_with_their_videos(app: Application) {
     app.get("/")
         .await
         .assert_ok()
@@ -15,17 +15,20 @@ async fn the_index_lists_the_verified_episodes_newest_first(app: Application) {
                 {
                     "number": 3,
                     "slug": "option-vs-result",
-                    "title": "Option vs Result (No Null, No Exceptions)"
+                    "title": "Option vs Result (No Null, No Exceptions)",
+                    "youtubeVideoId": "thh2gdJhJc8"
                 },
                 {
                     "number": 2,
                     "slug": "variables-types-functions-and-more",
-                    "title": "Variables, Types, Functions, and More"
+                    "title": "Variables, Types, Functions, and More",
+                    "youtubeVideoId": "veEooZqB_7Y"
                 },
                 {
                     "number": 1,
                     "slug": "getting-started",
-                    "title": "Getting Started"
+                    "title": "Getting Started",
+                    "youtubeVideoId": "gPAF3wOzv_Y"
                 }
             ]),
         );

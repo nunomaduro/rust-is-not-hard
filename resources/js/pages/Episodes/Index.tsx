@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 
 import EditorialPage from '../../components/EditorialPage';
-import { formatEpisodeNumber, type EpisodeSummary } from '../../episodes';
+import { episodeThumbnail, formatEpisodeNumber, type EpisodeSummary } from '../../episodes';
 
 interface Props {
     name: string;
@@ -27,6 +27,15 @@ export default function Index({ name, episodes }: Props) {
                                     <span className="sr-only">Episode </span>
                                     {formatEpisodeNumber(episode.number)}
                                 </span>
+                                <img
+                                    className="episode-thumbnail"
+                                    src={episodeThumbnail(episode.youtubeVideoId)}
+                                    srcSet={`${episodeThumbnail(episode.youtubeVideoId)} 320w, ${episodeThumbnail(episode.youtubeVideoId, 'hqdefault')} 480w`}
+                                    sizes="(min-width: 64rem) 12rem, 22vw"
+                                    width={320}
+                                    height={180}
+                                    alt=""
+                                />
                                 <span className="episode-title">{episode.title}</span>
                                 <svg className="editorial-arrow" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M2 12h19m-7-7 7 7-7 7" />
